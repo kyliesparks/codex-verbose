@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1220">
+    <meta name="description" content="See your public IP address and the network details visible to websites.">
+    <title>Your IP Address</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Signal home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>signal<span class="brand-dot">.</span></span>
+        </a>
+        <span class="live-label"><span class="live-dot" aria-hidden="true"></span>NETWORK LOOKUP</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR CONNECTION</p>
+        <h1 id="page-title">Your internet,<br><span>at a glance.</span></h1>
+        <p class="intro-copy">The public address and network details websites can see when you connect.</p>
+      </section>
+
+      <section class="ip-card" aria-labelledby="ip-heading">
+        <div class="ip-card-top">
+          <div>
+            <p class="card-label" id="ip-heading">PUBLIC IP ADDRESS</p>
+            <p class="ip-value" id="ip-address" aria-live="polite">Checking your connection…</p>
+          </div>
+          <span class="ip-icon" aria-hidden="true">↗</span>
+        </div>
+        <div class="ip-card-bottom">
+          <span class="connection-state"><span class="live-dot" id="state-dot" aria-hidden="true"></span><span id="state-text">Connecting</span></span>
+          <div class="actions">
+            <button class="button button-quiet" id="copy-button" type="button" disabled>Copy IP</button>
+            <button class="button button-primary" id="refresh-button" type="button">Refresh <span aria-hidden="true">↻</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="details-section" aria-labelledby="details-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CONNECTION PROFILE</p>
+            <h2 id="details-heading">Network details</h2>
+          </div>
+          <p class="updated" id="updated-at"></p>
+        </div>
+        <div class="details-grid" id="details-grid" aria-live="polite">
+          <article class="detail-card"><span class="detail-icon" aria-hidden="true">⌖</span><p class="detail-label">LOCATION</p><p class="detail-value" data-field="location">Looking up…</p></article>
+          <article class="detail-card"><span class="detail-icon" aria-hidden="true">◎</span><p class="detail-label">COUNTRY</p><p class="detail-value" data-field="country">Looking up…</p></article>
+          <article class="detail-card"><span class="detail-icon" aria-hidden="true">⌁</span><p class="detail-label">NETWORK</p><p class="detail-value" data-field="org">Looking up…</p></article>
+          <article class="detail-card"><span class="detail-icon" aria-hidden="true">◷</span><p class="detail-label">TIME ZONE</p><p class="detail-value" data-field="timezone">Looking up…</p></article>
+          <article class="detail-card"><span class="detail-icon" aria-hidden="true">⊙</span><p class="detail-label">COORDINATES</p><p class="detail-value" data-field="loc">Looking up…</p></article>
+          <article class="detail-card"><span class="detail-icon" aria-hidden="true">⌗</span><p class="detail-label">HOSTNAME</p><p class="detail-value" data-field="hostname">Looking up…</p></article>
+        </div>
+        <p class="error-message" id="error-message" role="status" hidden></p>
+      </section>
+
+      <footer class="footer">
+        <p>Location and network information are approximate. This page does not save your lookup.</p>
+        <p>Lookup provided by <a href="https://ipinfo.io/" target="_blank" rel="noreferrer">ipinfo.io</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
