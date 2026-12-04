@@ -2,6 +2,8 @@
 
 A small, static GitHub Pages site that shows a visitor's public IP address and
 the approximate network details returned by [ipinfo.io](https://ipinfo.io/).
+If that service is unavailable, [ipify](https://www.ipify.org/) is used as an
+IP-only fallback.
 
 The page makes a lookup when opened and again when **Refresh** is selected. The
 lookup provider receives the visitor's public IP to return these details. This
